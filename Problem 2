@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+// Function using Call by Value
+int reverseByValue(int num) {
+    int rev = 0;
+    while (num > 0) {
+        rev = rev * 10 + (num % 10);
+        num /= 10;
+    }
+    return rev;
+}
+
+// Function using Pointer
+void reverseByPointer(int *num, int *rev) {
+    int n = *num;
+    *rev = 0;
+    while (n > 0) {
+        *rev = (*rev) * 10 + (n % 10);
+        n /= 10;
+    }
+}
+
+// Function using Reference
+void reverseByReference(int &num, int &rev) {
+    int n = num;
+    rev = 0;
+    while (n > 0) {
+        rev = rev * 10 + (n % 10);
+        n /= 10;
+    }
+}
+
+int main() {
+    int num, result;
+
+    // Test cases
+    int testCases[5] = {4739, 1200, 98765, 5005, 1};
+
+    cout << "=== Reverse Integer using Different Methods ===\n\n";
+
+    for (int i = 0; i < 5; i++) {
+        num = testCases[i];
+        cout << "Test Case " << (i+1) << ": Input = " << num << endl;
+
+        // Call by Value
+        result = reverseByValue(num);
+        cout << "Call by Value: " << result << endl;
+
+        // Call by Pointer
+        int revPtr;
+        reverseByPointer(&num, &revPtr);
+        cout << "Call by Pointer: " << revPtr << endl;
+
+        // Call by Reference
+        int revRef;
+        reverseByReference(num, revRef);
+        cout << "Call by Reference: " << revRef << endl;
+
+        cout << "--------------------------------------\n";
+    }
+
+    return 0;
+}
